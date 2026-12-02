@@ -1,10 +1,10 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/figranium/figranium/main/banner.png" alt="Figranium Browsers Banner">
+  <img src="https://raw.githubusercontent.com/figranium/browsers/main/banner.png" alt="Figranium Browsers Banner">
 
   <br>
 
-  <a href="https://github.com/figranium/figranium/blob/main/LICENSE" target="_blank"><img src="https://img.shields.io/github/license/figranium/figranium?style=for-the-badge&label=License&color=3DA639&logo=opensourceinitiative&logoColor=white" alt="License"></a>
-  <a href="https://github.com/figranium/figranium/pkgs/container/figranium" target="_blank"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Ffigranium%2Ffigranium%2Fmain%2Fghcr-stats.json&amp;query=%24.downloads_compact&amp;label=Pulls&amp;color=2496ED&amp;style=for-the-badge&amp;logo=docker&amp;logoColor=white" alt="Docker Pulls"></a>
+  <a href="https://github.com/figranium/browsers/blob/main/LICENSE" target="_blank"><img src="https://img.shields.io/github/license/figranium/browsers?style=for-the-badge&label=License&color=3DA639&logo=opensourceinitiative&logoColor=white" alt="License"></a>
+  <a href="https://github.com/figranium/browsers/pkgs/container/figranium" target="_blank"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Ffigranium%2Fbrowsers%2Fmain%2Fghcr-stats.json&amp;query=%24.downloads_compact&amp;label=Pulls&amp;color=2496ED&amp;style=for-the-badge&amp;logo=docker&amp;logoColor=white" alt="Docker Pulls"></a>
   <a href="https://discord.gg/kPmfbgu9Xn" target="_blank"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
 
   <p><strong>Figranium Browsers — stack blocks visually to build complex browser workflows and execute them via API.</strong></p>
@@ -102,7 +102,7 @@ cd figranium-server
 
 Create a docker-compose.yml file in your project directory:
 ```bash
-wget https://raw.githubusercontent.com/figranium/figranium/main/docker-compose.deploy.yml -O docker-compose.yml
+wget https://raw.githubusercontent.com/figranium/browsers/main/docker-compose.deploy.yml -O docker-compose.yml
 ```
 
 ### 3. Start with Docker Compose
@@ -298,7 +298,7 @@ Figranium Browsers includes a built-in scheduler that handles automated Task exe
 
 # Maintenance
 
-- The project is governed by the **<a href="https://github.com/figranium/figranium/blob/main/LICENSE" target="_blank">GNU General Public License v3.0</a>**, which grants rights for distribution and modification as per the GPLv3 terms.
+- The project is governed by the **<a href="https://github.com/figranium/browsers/blob/main/LICENSE" target="_blank">GNU General Public License v3.0</a>**, which grants rights for distribution and modification as per the GPLv3 terms.
 - Keep `data/` backed up if you rely on persistent settings or browser state.
 - Release updates: Docker installations should run `docker compose pull` followed by `docker compose up -d`; source installations should pull `figranium/figranium` and follow the project setup commands.
 - Contributions: follow `.github/` templates, respect `CONTRIBUTING.md`, and run available lint/test scripts if you touch critical areas.
@@ -309,39 +309,39 @@ Figranium Browsers includes a built-in scheduler that handles automated Task exe
 - [x] **Unified execution history** — review results, screenshots, and recordings through Executions rather than a duplicate Captures page.
 - [x] **IP rotation tooling** — import proxies and automatically rotate them.
 - [x] **API key workflow** — manage API access without extra setup.
-- [x] **<a href="https://github.com/figranium/figranium/issues/405" target="_blank">Scoped API keys</a>** — support multiple individually revocable API keys with explicit permissions.
-- [x] **<a href="https://github.com/figranium/figranium/issues/406" target="_blank">Password manager & credential injector</a>** — securely store credentials and inject them into browser Tasks at runtime.
+- [x] **<a href="https://github.com/figranium/browsers/issues/405" target="_blank">Scoped API keys</a>** — support multiple individually revocable API keys with explicit permissions.
+- [x] **<a href="https://github.com/figranium/browsers/issues/406" target="_blank">Password manager & credential injector</a>** — securely store credentials and inject them into browser Tasks at runtime.
 - [x] **Task proxy rotation toggle** — enable rotation per Task execution.
 - [x] **Spatial editor transition** — spatial block-based Task editor.
-- [ ] **<a href="https://github.com/figranium/figranium/issues/366" target="_blank">Action key combos</a>** — add modifier shortcuts for browser interactions.
-- [x] **<a href="https://github.com/figranium/figranium/issues/367" target="_blank">Click-and-drag block</a>** — add drag gesture automation.
+- [ ] **<a href="https://github.com/figranium/browsers/issues/366" target="_blank">Action key combos</a>** — add modifier shortcuts for browser interactions.
+- [x] **<a href="https://github.com/figranium/browsers/issues/367" target="_blank">Click-and-drag block</a>** — add drag gesture automation.
 - [x] **Recording controls** — disable automated recording per Task.
 - [x] **File downloads** — download files from target pages and surface them through Cabinets.
 - [x] **Cabinet-backed file workspace** — route downloads into shared Cabinets and consume them from Upload blocks.
 - [x] **Stateless mode** — start Task runs without persisted cookies or local storage.
-- [ ] **<a href="https://github.com/figranium/figranium/issues/368" target="_blank">Adblocking filters</a>** — optional ad/malware filtering for execution contexts.
+- [ ] **<a href="https://github.com/figranium/browsers/issues/368" target="_blank">Adblocking filters</a>** — optional ad/malware filtering for execution contexts.
 - [x] **Extraction response mode** — choose between HTML+data and data-only API responses.
-- [ ] **<a href="https://github.com/figranium/figranium/issues/369" target="_blank">Folder organization</a>** — organize Tasks and assets into named folders.
+- [ ] **<a href="https://github.com/figranium/browsers/issues/369" target="_blank">Folder organization</a>** — organize Tasks and assets into named folders.
 - [x] **Configurable capture and execution retention** — set retention in Advanced Settings, with automatic cleanup.
-- [ ] **<a href="https://github.com/figranium/figranium/issues/371" target="_blank">Workspace templates</a>** — reusable workspace presets.
-- [ ] **<a href="https://github.com/figranium/figranium/issues/372" target="_blank">Geo-targeted exits</a>** — choose proxy regions for Tasks.
+- [ ] **<a href="https://github.com/figranium/browsers/issues/371" target="_blank">Workspace templates</a>** — reusable workspace presets.
+- [ ] **<a href="https://github.com/figranium/browsers/issues/372" target="_blank">Geo-targeted exits</a>** — choose proxy regions for Tasks.
 - [x] **Complete anti-detection coverage** — anti-detection controls across browser executions.
-- [ ] **<a href="https://github.com/figranium/figranium/issues/373" target="_blank">Session recording redaction</a>** — redact sensitive fields from recordings and logs.
-- [x] **<a href="https://github.com/figranium/figranium/issues/374" target="_blank">Two-factor authentication</a>** — optional TOTP/second-factor support.
-- [ ] **<a href="https://github.com/figranium/figranium/issues/375" target="_blank">Automatic self-healing selectors</a>** — recover broken locators after page changes.
-- [x] **<a href="https://github.com/figranium/figranium/issues/365" target="_blank">Multilingual task pages with translate.js</a>** — optionally translate browser-rendered pages before actions and extraction.
-- [ ] **<a href="https://github.com/figranium/figranium/issues/376" target="_blank">AI-assisted fixing</a>** — suggest fixes after failed runs for user approval.
-- [ ] **<a href="https://github.com/figranium/figranium/issues/377" target="_blank">Companion app</a>** — lightweight notifications for important execution events.
+- [ ] **<a href="https://github.com/figranium/browsers/issues/373" target="_blank">Session recording redaction</a>** — redact sensitive fields from recordings and logs.
+- [x] **<a href="https://github.com/figranium/browsers/issues/374" target="_blank">Two-factor authentication</a>** — optional TOTP/second-factor support.
+- [ ] **<a href="https://github.com/figranium/browsers/issues/375" target="_blank">Automatic self-healing selectors</a>** — recover broken locators after page changes.
+- [x] **<a href="https://github.com/figranium/browsers/issues/365" target="_blank">Multilingual task pages with translate.js</a>** — optionally translate browser-rendered pages before actions and extraction.
+- [ ] **<a href="https://github.com/figranium/browsers/issues/376" target="_blank">AI-assisted fixing</a>** — suggest fixes after failed runs for user approval.
+- [ ] **<a href="https://github.com/figranium/browsers/issues/377" target="_blank">Companion app</a>** — lightweight notifications for important execution events.
 - [x] **Community presets hub** — publish and discover reusable automation presets.
-- [x] **<a href="https://github.com/figranium/figranium/issues/428" target="_blank">Embedded Templates for instant usage</a>** — browse, preview, and import ready-made Templates directly in the Figranium Browsers UI.
-- [ ] **<a href="https://github.com/figranium/figranium/issues/378" target="_blank">Database Tab / Local CRM</a>** — built-in interface for extracted data.
-- [ ] **<a href="https://github.com/figranium/figranium/issues/379" target="_blank">iframe interaction support</a>** — target and interact with elements inside iframes.
+- [x] **<a href="https://github.com/figranium/browsers/issues/428" target="_blank">Embedded Templates for instant usage</a>** — browse, preview, and import ready-made Templates directly in the Figranium Browsers UI.
+- [ ] **<a href="https://github.com/figranium/browsers/issues/378" target="_blank">Database Tab / Local CRM</a>** — built-in interface for extracted data.
+- [ ] **<a href="https://github.com/figranium/browsers/issues/379" target="_blank">iframe interaction support</a>** — target and interact with elements inside iframes.
 - [x] **Autosave** — automatically persist Task changes and editor state.
 - [x] **Highlight tool** — highlight elements while building workflows.
 - [x] **Cron triggers** — schedule Tasks with cron expressions.
 - [x] **Resizable canvas notes** — add and resize annotations alongside workflows.
-- [ ] **<a href="https://github.com/figranium/figranium/issues/380" target="_blank">Page triggers</a>** — trigger a Task when a page changes in a specified way.
-- [x] **<a href="https://github.com/figranium/figranium/issues/382" target="_blank">Task-dedicated browser state & cookie buckets</a>** — isolate or intentionally share persistent browser state between Tasks.
+- [ ] **<a href="https://github.com/figranium/browsers/issues/380" target="_blank">Page triggers</a>** — trigger a Task when a page changes in a specified way.
+- [x] **<a href="https://github.com/figranium/browsers/issues/382" target="_blank">Task-dedicated browser state & cookie buckets</a>** — isolate or intentionally share persistent browser state between Tasks.
 
 # Security Considerations
 
