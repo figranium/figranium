@@ -101,7 +101,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose, 
                     <div className="text-xs text-[var(--app-text-muted)] leading-relaxed">
                         <span className="font-semibold text-[var(--app-text)]">Self-hosting is 100% free:</span> Figranium Browsers is completely free and open source. All the same features—task automation, headful browsing, and selector picking—are included with zero limits when self-hosted.{' '}
                         <a
-                            href="https://github.com/figranium/figranium"
+                            href="https://github.com/figranium/browsers"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-[var(--app-accent)] font-semibold hover:underline inline-flex items-center gap-0.5"
