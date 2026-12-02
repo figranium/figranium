@@ -119,9 +119,9 @@
   "homepage": "https://figranium.dev",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/figranium/figranium.git"
+    "url": "git+https://github.com/figranium/browsers.git"
   },
   "bugs": {
-    "url": "https://github.com/figranium/figranium/issues"
+    "url": "https://github.com/figranium/browsers/issues"
   }
 }
