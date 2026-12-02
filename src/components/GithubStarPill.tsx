@@ -47,7 +47,7 @@ export default function GithubStarPill({ className = '' }: GithubStarPillProps) 
     useEffect(() => {
         let isMounted = true;
 
-        fetch('https://api.github.com/repos/figranium/figranium')
+        fetch('https://api.github.com/repos/figranium/browsers')
             .then((res) => (res.ok ? res.json() : null))
             .then((data) => {
                 if (!isMounted || !data?.stargazers_count) {
@@ -68,7 +68,7 @@ export default function GithubStarPill({ className = '' }: GithubStarPillProps) 
 
     return (
         <a
-            href="https://github.com/figranium/figranium"
+            href="https://github.com/figranium/browsers"
             target="_blank"
             rel="noreferrer"
             onPointerMove={handlePointerMove}
