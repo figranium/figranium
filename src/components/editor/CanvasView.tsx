@@ -573,7 +573,7 @@ const CanvasView: React.FC<CanvasViewProps> = ({
                         style={{ backgroundColor: 'var(--app-surface-2)' }}
                         className="canvas-execution-card w-[384px] border border-white/20 hover:border-white/50 rounded-2xl select-none cursor-pointer relative z-10 pointer-events-auto transition-all duration-150 group/exec shadow-lg hover:shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
                     >
-                        <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10">
+                        <div className="flex items-center justify-between gap-3 px-4 py-3">
                             <div className="flex items-center gap-2.5 min-w-0">
                                 <TablerIcon
                                     name="bolt"
