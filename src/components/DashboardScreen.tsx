@@ -78,7 +78,11 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({ tasks, tasksLoaded, t
 
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+            const target = event.target instanceof HTMLElement ? event.target : null;
+            if (event.key === '/' && !event.defaultPrevented && !event.isComposing &&
+                !event.ctrlKey && !event.altKey && !event.metaKey &&
+                !target?.isContentEditable && !target?.closest('input, textarea, select, [role="dialog"]') &&
+                searchInputRef.current) {
                 event.preventDefault();
                 searchInputRef.current?.focus();
             }
@@ -134,12 +138,12 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({ tasks, tasksLoaded, t
         setSelectedTaskIds((previous) => previous.includes(taskId) ? previous.filter((id) => id !== taskId) : [...previous, taskId]);
     };
 
-    if (!tasksLoaded) return <LoadingScreen variant="dashboard" title="Loading dashboard" subtitle="Preparing your task overview" />;
+    if (!tasksLoaded) return <LoadingScreen variant="dashboard" title="Loading dashboard" />;
     if (tasksError) return (
         <main className="app-page flex items-center justify-center p-6">
             <div className="app-panel w-full max-w-lg p-8 text-center">
                 <h1 className="text-xl font-semibold theme-text">Unable to load Tasks</h1>
-                <p className="mt-3 text-sm theme-text-muted">The Cloud Task API could not load your workspace. Your Tasks have not been deleted.</p>
+                <p className="mt-3 text-sm theme-text-muted">{isCloud ? 'Couldn’t reach your Cloud workspace.' : 'Couldn’t reach the Figranium server.'}</p>
                 <code className="mt-4 block break-words rounded-lg border theme-border p-3 text-xs theme-text-muted">{tasksError}</code>
                 <button className="app-button-primary mt-6 mx-auto" type="button" onClick={onRetryTasks}>Try again</button>
             </div>
@@ -148,12 +152,11 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({ tasks, tasksLoaded, t
 
     return (
         <>
-            <main className="app-page custom-scrollbar animate-in fade-in duration-500">
+            <main className="app-page custom-scrollbar">
                 <div className="app-page-inner">
                     <header className="app-page-header">
                         <div>
                             <h1 className="app-page-title">Overview</h1>
-                            <p className="app-page-subtitle">Your Tasks, executions, and runtime activity</p>
                         </div>
                         <div className="app-toolbar">
                             <button onClick={() => { setSelectedTaskIds([]); setIsExportModalOpen(true); }} className="app-button-secondary" title="Export Tasks">
@@ -213,10 +216,10 @@ const DashboardScreen: React.FC<DashboardScreenProps> = ({ tasks, tasksLoaded, t
                             </Suspense>
                         ) : (
                             <div className="app-empty-state">
-                                <div className="app-empty-icon"><TablerIcon name={tasks.length ? 'search_off' : 'account_tree'} className="text-2xl" /></div>
+                                <div className="app-empty-icon"><TablerIcon name="search_off" className="text-2xl" /></div>
                                 <div>
-                                    <h3 className="text-sm font-bold theme-text">{tasks.length ? 'No matching Tasks' : 'Create your first Task'}</h3>
-                                    <p className="mt-2 text-xs theme-text-faint">{tasks.length ? 'Try another search term.' : 'Build a Task in the visual editor and run it when you are ready.'}</p>
+                                    <h3 className="text-sm font-bold theme-text">No matching Tasks</h3>
+                                    <p className="mt-2 text-xs theme-text-faint">Try another search term.</p>
                                 </div>
                                 <button onClick={() => setSearchQuery('')} className="app-button-primary"><TablerIcon name="close" className="text-base" /> Clear search</button>
                             </div>

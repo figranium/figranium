@@ -15,7 +15,9 @@ const flags = {};
 const params = [];
 
 for (let i = 0; i < args.length; i++) {
-  if (args[i].startsWith('--')) {
+  if (args[i] === '-h') {
+    flags.help = true;
+  } else if (args[i].startsWith('--')) {
     let key = args[i].slice(2);
     let value = true;
     if (key.includes('=')) {
@@ -32,9 +34,9 @@ for (let i = 0; i < args.length; i++) {
   }
 }
 
-if (flags.help || flags.h || (params.length === 0 && Object.keys(flags).length === 1 && flags.help)) {
+if (flags.help || flags.h) {
   console.log(`
-Figranium CLI - Deterministic Control for an Agentic World
+Figranium Browsers CLI
 
 Usage:
   figranium [options]
@@ -55,7 +57,7 @@ Options:
 
 Environment Variables:
   PORT                  Port for the server
-  SESSION_SECRET        Secret for session encryption
+  SESSION_SECRET        Secret for signing session cookies
   ALLOWED_IPS           Comma-separated list of allowed IPs
 
 Examples:

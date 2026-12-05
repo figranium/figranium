@@ -19,3 +19,7 @@ reports/v1-qualification-report.json
 reports/v1-qualification-report.md
 reports/artifacts/
 settings.json
+
+# Local code-analysis output and server log
+graphify-out/
+server_output.log

@@ -21,7 +21,7 @@ export function useTasks(
     }, [currentTask]);
 
     const loadTasks = useCallback(async (resetLoadedState: boolean = false) => {
-        if (isCloud && resetLoadedState) { setTasksLoaded(false); setTasksError(null); }
+        if (resetLoadedState) { setTasksLoaded(false); setTasksError(null); }
         try {
             const response = await taskFetch('/api/tasks', { credentials: 'include' });
             const data = await response.json().catch(() => null);
@@ -36,10 +36,10 @@ export function useTasks(
             return sorted;
         } catch (error) {
             console.error('Failed to load Tasks', error);
-            if (isCloud) setTasksError(error instanceof Error ? error.message : 'Unable to load Tasks');
+            setTasksError(error instanceof Error ? error.message : 'Unable to load Tasks');
             return [];
         } finally {
-            // Never leave Cloud stuck in a spinner after a rejected request.
+            // Never leave the dashboard stuck in a spinner after a rejected request.
             setTasksLoaded(true);
         }
     }, []);

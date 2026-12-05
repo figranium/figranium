@@ -559,22 +559,18 @@ const CanvasView: React.FC<CanvasViewProps> = ({
 
                 <div className="relative z-10 flex flex-col items-center pointer-events-none" style={{ paddingTop: '60px', minWidth: '500px' }}>
                     <div
-                        role="button"
-                        tabIndex={0}
-                        aria-label="Configure On Execution triggers and start settings"
-                        title="Configure On Execution (URL, mode, wait)"
-                        onClick={() => setIsExecutionConfigOpen(true)}
-                        onKeyDown={(event) => {
-                            if (event.key === 'Enter' || event.key === ' ') {
-                                event.preventDefault();
-                                setIsExecutionConfigOpen(true);
-                            }
-                        }}
+                        data-interactive-target="true"
                         style={{ backgroundColor: 'var(--app-surface-2)' }}
-                        className="canvas-execution-card w-[384px] border border-white/20 hover:border-white/50 rounded-2xl select-none cursor-pointer relative z-10 pointer-events-auto transition-all duration-150 group/exec shadow-lg hover:shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+                        className="canvas-execution-card w-[384px] border border-white/20 hover:border-white/50 rounded-2xl select-none cursor-pointer relative z-10 pointer-events-auto transition-colors duration-150 group/exec shadow-lg"
                     >
-                        <div className="flex items-center justify-between gap-3 px-4 py-3">
-                            <div className="flex items-center gap-2.5 min-w-0">
+                        <button
+                            type="button"
+                            aria-label="Configure On Execution triggers and start settings"
+                            title="Configure On Execution (URL, mode, wait)"
+                            onClick={() => setIsExecutionConfigOpen(true)}
+                            className="block w-full rounded-2xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--app-accent)]"
+                        >
+                            <span className="flex items-center gap-2.5 min-w-0 pl-4 pr-12 pt-3 pb-2.5">
                                 <TablerIcon
                                     name="bolt"
                                     className="text-base shrink-0 transition-transform duration-150 group-hover/exec:scale-110"
@@ -583,57 +579,55 @@ const CanvasView: React.FC<CanvasViewProps> = ({
                                 <span className="text-xs font-bold tracking-wide text-white truncate">
                                     On Execution
                                 </span>
-                            </div>
-                            <button
-                                type="button"
-                                onClick={(event) => {
-                                    event.stopPropagation();
-                                    onOpenCabinet('mode');
-                                }}
-                                className="group/settings rounded-lg bg-transparent p-1 text-white/40 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
-                                title="Task Settings (Stealth, Schedules, Output, History)"
-                                aria-label="Open Task Settings"
-                            >
-                                <TablerIcon name="settings" className="text-base transition-transform duration-200 ease-out group-hover/settings:rotate-45" />
-                            </button>
-                        </div>
+                            </span>
 
-                        <div className="px-4 py-3.5 space-y-2.5">
-                            <div className="flex items-center gap-2.5 rounded-xl bg-[var(--app-input)] border border-white/10 px-3 py-2 min-w-0">
-                                <TablerIcon name="language" className="text-xs text-white/40 shrink-0" />
-                                {currentTask.url ? (
-                                    <span className="text-xs text-white/80 font-mono truncate" title={currentTask.url}>
-                                        {formatCompactExecutionUrl(currentTask.url, 38)}
-                                    </span>
-                                ) : (
-                                    <span className="text-xs text-white/40 italic truncate">
-                                        Set start URL...
-                                    </span>
-                                )}
-                            </div>
-
-                            <div className="flex items-center justify-between gap-2 text-[11px] text-white/50">
-                                <div className="flex items-center gap-2 min-w-0">
-                                    <span className="inline-flex items-center gap-1 truncate">
-                                        <TablerIcon name={currentTask.mode === 'scrape' ? 'language' : 'ads_click'} className="text-xs text-white/40 shrink-0" />
-                                        {currentTask.mode === 'scrape' ? 'Scrape Mode' : 'Agent Mode'}
-                                    </span>
-                                    {currentTask.wait ? (
-                                        <>
-                                            <span className="text-white/20" aria-hidden="true">·</span>
-                                            <span className="inline-flex items-center gap-1 shrink-0">
-                                                <TablerIcon name="hourglass_empty" className="text-xs text-white/40 shrink-0" />
-                                                {currentTask.wait}s wait
-                                            </span>
-                                        </>
-                                    ) : null}
-                                </div>
-                                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-white/40 opacity-0 group-hover/exec:opacity-100 transition-opacity shrink-0">
-                                    Configure
-                                    <TablerIcon name="arrow_up_right" className="text-xs" />
+                            <span className="block px-4 pb-3.5 space-y-2.5">
+                                <span className="flex items-center gap-2.5 rounded-xl bg-[var(--app-input)] border border-white/10 px-3 py-2 min-w-0">
+                                    <TablerIcon name="language" className="text-xs text-white/40 shrink-0" />
+                                    {currentTask.url ? (
+                                        <span className="text-xs text-white/80 font-mono truncate" title={currentTask.url}>
+                                            {formatCompactExecutionUrl(currentTask.url, 38)}
+                                        </span>
+                                    ) : (
+                                        <span className="text-xs text-white/40 italic truncate">
+                                            Set start URL...
+                                        </span>
+                                    )}
                                 </span>
-                            </div>
-                        </div>
+
+                                <span className="flex items-center justify-between gap-2 text-[11px] text-white/50">
+                                    <span className="flex items-center gap-2 min-w-0">
+                                        <span className="inline-flex items-center gap-1 truncate">
+                                            <TablerIcon name={currentTask.mode === 'scrape' ? 'language' : 'ads_click'} className="text-xs text-white/40 shrink-0" />
+                                            {currentTask.mode === 'scrape' ? 'Scrape Mode' : 'Agent Mode'}
+                                        </span>
+                                        {currentTask.wait ? (
+                                            <>
+                                                <span className="text-white/20" aria-hidden="true">·</span>
+                                                <span className="inline-flex items-center gap-1 shrink-0">
+                                                    <TablerIcon name="hourglass_empty" className="text-xs text-white/40 shrink-0" />
+                                                    {currentTask.wait}s wait
+                                                </span>
+                                            </>
+                                        ) : null}
+                                    </span>
+                                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-white/40 shrink-0">
+                                        Configure
+                                        <TablerIcon name="arrow_up_right" className="text-xs" />
+                                    </span>
+                                </span>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => onOpenCabinet('mode')}
+                            className="absolute top-2 right-3 rounded-lg p-1.5 text-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-[var(--app-accent)]"
+                            title="Task Settings"
+                            aria-label="Open Task Settings"
+                        >
+                            <TablerIcon name="settings" className="text-base" />
+                        </button>
 
                         <span
                             aria-hidden="true"

@@ -8,3 +8,7 @@ proxies.json
 public/screenshots
 .vscode
 .DS_Store
+
+# Local code-analysis output and server log
+graphify-out/
+server_output.log
